@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Us, Playing 🌸</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ffb3c6; --pink-dark:#ff7fa1; --lav:#b79bff; --mint:#7fe0c4; --peach:#ffbf8a;
+    --cream:#f5e9f0; --ink:#f1e6ee;
+    --bg1:#08060f; --bg2:#150e28; --bg3:#20153a;
+    --muted:#b6a0c4; --gold:#ffe3a8;
+    --card-bg:rgba(255,255,255,.045); --card-border:rgba(255,179,198,.28);
+    --glow:0 0 16px rgba(255,140,180,.45);
+  }
+  *{box-sizing:border-box;}
+  html,body{ overflow-x:hidden; }
+  body{
+    margin:0; font-family:'Baloo 2',sans-serif; position:relative;
+    background:
+      radial-gradient(ellipse at 15% -10%, rgba(255,150,190,.14), transparent 45%),
+      radial-gradient(ellipse at 90% 0%, rgba(150,110,255,.16), transparent 45%),
+      radial-gradient(ellipse at 50% 110%, rgba(120,90,200,.14), transparent 50%),
+      linear-gradient(165deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+    min-height:100vh; color:var(--ink); padding:20px;
+  }
+  /* twinkling starfield */
+  .stars{ position:fixed; inset:0; pointer-events:none; z-index:0; }
+  .stars span{ position:fixed; z-index:0; }
+  .stars-layer{ position:fixed; inset:0; pointer-events:none; z-index:0; }
+  .stars-layer.s1{
+    background-image:
+      radial-gradient(1.4px 1.4px at 8% 18%, #fff, transparent 60%),
+      radial-gradient(1.6px 1.6px at 22% 62%, #fff, transparent 60%),
+      radial-gradient(1.2px 1.2px at 38% 30%, var(--gold), transparent 60%),
+      radial-gradient(1.6px 1.6px at 52% 78%, #fff, transparent 60%),
+      radial-gradient(1.2px 1.2px at 66% 12%, #fff, transparent 60%),
+      radial-gradient(1.6px 1.6px at 78% 52%, var(--gold), transparent 60%),
+      radial-gradient(1.2px 1.2px at 90% 70%, #fff, transparent 60%),
+      radial-gradient(1.4px 1.4px at 96% 25%, #fff, transparent 60%);
+    opacity:.55; animation: twinkle 5s ease-in-out infinite alternate;
+  }
+  .stars-layer.s2{
+    background-image:
+      radial-gradient(1px 1px at 15% 45%, #fff, transparent 60%),
+      radial-gradient(1px 1px at 30% 85%, #fff, transparent 60%),
+      radial-gradient(1.3px 1.3px at 45% 15%, #fff, transparent 60%),
+      radial-gradient(1px 1px at 60% 55%, var(--gold), transparent 60%),
+      radial-gradient(1.3px 1.3px at 72% 90%, #fff, transparent 60%),
+      radial-gradient(1px 1px at 85% 35%, #fff, transparent 60%),
+      radial-gradient(1.3px 1.3px at 6% 70%, #fff, transparent 60%);
+    opacity:.35; animation: twinkle 7s ease-in-out infinite alternate; animation-delay:1.2s;
+  }
+  @keyframes twinkle{ from{ opacity:.2; } to{ opacity:.75; } }
+
+  /* falling sakura petals */
+  .petals{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+  .petal{ position:absolute; top:-8%; font-size:1.3em; filter:drop-shadow(0 0 6px rgba(255,150,190,.5)); animation: fall linear infinite; }
+  @keyframes fall{
+    0%{ transform:translateY(-10vh) translateX(0) rotate(0deg); opacity:0; }
+    8%{ opacity:.85; }
+    100%{ transform:translateY(110vh) translateX(50px) rotate(320deg); opacity:.15; }
+  }
+
+  header{ text-align:center; margin-bottom:14px; position:relative; z-index:1; }
+  h1{
+    font-size:2.6em; margin:0; color:var(--pink);
+    text-shadow: 0 0 18px rgba(255,140,180,.5), 0 0 42px rgba(150,110,255,.25);
+    font-weight:900; letter-spacing:.5px;
+  }
+  .jp-flourish{ display:block; font-family:'Noto Serif JP', serif; font-size:.4em; color:var(--muted); opacity:.65; letter-spacing:3px; margin-top:4px; font-weight:400; }
+  .sub{ font-size:1em; color:var(--muted); margin-top:6px; font-weight:600;}
+  nav{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:22px 0; position:relative; z-index:1; }
+  nav button{
+    background:rgba(255,255,255,.05); border:1.5px solid var(--card-border); color:var(--pink);
+    padding:10px 16px; border-radius:20px; font-family:inherit; font-weight:800;
+    font-size:0.9em; cursor:pointer; transition:.2s; backdrop-filter:blur(6px);
+  }
+  nav button:hover{ transform:translateY(-2px); border-color:var(--pink); box-shadow:var(--glow); }
+  nav button.active{ background:linear-gradient(135deg, var(--pink-dark), var(--lav)); color:#1a0f24; border-color:transparent; box-shadow:var(--glow); }
+  main{
+    max-width:760px; margin:0 auto; background:var(--card-bg); border-radius:24px;
+    padding:28px; box-shadow:0 10px 44px rgba(0,0,0,.55), inset 0 0 40px rgba(255,140,180,.03);
+    border:1px solid var(--card-border); backdrop-filter:blur(12px);
+    min-height:440px; position:relative; z-index:1;
+  }
+  .card-title{ font-size:1.4em; font-weight:800; color:var(--pink); margin-bottom:6px; text-shadow:0 0 10px rgba(255,140,180,.3); }
+  .card-jp{ font-size:0.85em; color:var(--muted); margin-bottom:18px; font-weight:600;}
+  .hidden{ display:none; }
+  .btn{ border:none; padding:11px 22px; border-radius:16px; font-weight:800; cursor:pointer; font-family:inherit; font-size:1em; color:#1a0f24; box-shadow:0 0 14px rgba(255,140,180,.3); }
+  .btn-pink{ background:linear-gradient(135deg,var(--pink),var(--pink-dark)); }
+  .btn-lav{ background:linear-gradient(135deg,#c9b3ff,var(--lav)); }
+  .btn-mint{ background:linear-gradient(135deg,#a8f0dc,var(--mint)); }
+  .btn-peach{ background:linear-gradient(135deg,#ffd6ae,var(--peach)); }
+  .center{ text-align:center; }
+
+  input, textarea, select{ background:rgba(255,255,255,.06); color:var(--ink); }
+  input::placeholder, textarea::placeholder{ color:var(--muted); opacity:.8; }
+
+  /* Date Spinner */
+  .wheel-wrap{ position:relative; width:280px; height:280px; margin:20px auto; }
+  #wheel{ width:100%; height:100%; border-radius:50%; border:6px solid rgba(255,255,255,.08); box-shadow:0 0 30px rgba(255,140,180,.35); transition: transform 3.5s cubic-bezier(.17,.67,.16,.99); }
+  .wheel-pointer{ position:absolute; top:-14px; left:50%; transform:translateX(-50%); font-size:2em; z-index:2; }
+  .wheel-result{ text-align:center; font-size:1.3em; font-weight:800; color:var(--pink); min-height:1.4em; margin-top:8px; text-shadow:0 0 10px rgba(255,140,180,.4); }
+  textarea{ width:100%; border-radius:12px; border:2px solid rgba(127,224,196,.4); padding:10px; font-family:inherit; }
+
+  /* Truth or Dare */
+  .td-buttons{ display:flex; gap:14px; justify-content:center; margin:16px 0; }
+  .card-flip{ width:280px; height:170px; margin:10px auto; perspective:1000px; }
+  .card-inner{ position:relative; width:100%; height:100%; transition: transform .6s; transform-style: preserve-3d; }
+  .card-inner.flipped{ transform: rotateY(180deg); }
+  .card-face{ position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:18px; display:flex; align-items:center; justify-content:center; text-align:center; padding:16px; font-weight:700; font-size:1.1em; }
+  .card-front{ background:linear-gradient(135deg,var(--lav),var(--pink)); color:#1a0f24; font-size:1.8em; box-shadow:var(--glow); }
+  .card-back{ background:rgba(255,255,255,.06); border:2px solid var(--card-border); color:var(--ink); transform: rotateY(180deg); }
+
+  /* Swipe / this-or-that */
+  .swipe-card{ max-width:420px; margin:20px auto; background:rgba(255,255,255,.05); border:1.5px solid var(--card-border); border-radius:20px; padding:26px; text-align:center; box-shadow:0 0 26px rgba(150,110,255,.15); }
+  .swipe-q{ font-weight:800; font-size:1.2em; margin-bottom:18px; color:var(--pink); }
+  .swipe-opts{ display:flex; gap:14px; justify-content:center; }
+  .swipe-opts button{ flex:1; padding:16px 8px; border-radius:16px; border:1.5px solid rgba(183,155,255,.4); background:rgba(183,155,255,.08); color:var(--ink); font-family:inherit; font-weight:700; cursor:pointer; font-size:1em; }
+  .swipe-opts button:hover{ background:var(--lav); color:#1a0f24; }
+  .swipe-progress{ text-align:center; color:var(--muted); font-weight:700; margin-bottom:6px; }
+
+  /* Love letter */
+  .madlib-inputs{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+  .madlib-inputs input{ padding:9px 12px; border-radius:10px; border:2px solid rgba(255,191,138,.4); font-family:inherit; }
+  .letter-paper{ background:rgba(255,255,255,.05); border:2px dashed rgba(255,191,138,.5); border-radius:14px; padding:20px; font-size:1.05em; line-height:1.7; white-space:pre-wrap; min-height:120px; color:var(--ink); }
+
+  /* Doodle */
+  #doodleCanvas{ border:3px solid var(--pink); border-radius:16px; touch-action:none; background:#fdf6f2; display:block; margin:14px auto; cursor:crosshair; box-shadow:var(--glow); }
+  .doodle-tools{ display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; margin-bottom:6px; }
+  .swatch{ width:26px; height:26px; border-radius:50%; cursor:pointer; border:2px solid rgba(255,255,255,.4); box-shadow:0 0 0 2px rgba(255,255,255,.15); }
+  .swatch.active{ box-shadow:0 0 0 2px var(--pink); }
+
+  /* Meter */
+  .meter-wrap{ text-align:center; }
+  input[type=text]{ padding:10px 14px; border-radius:12px; border:2px solid rgba(183,155,255,.4); font-family:inherit; font-size:1em; margin:6px; width:70%; }
+  .meter-result{ margin-top:20px; font-size:1.5em; font-weight:900; color:var(--pink); text-shadow:0 0 10px rgba(255,140,180,.4); }
+  .meter-bar-bg{ background:rgba(255,255,255,.06); border-radius:20px; height:26px; margin:16px auto; max-width:400px; overflow:hidden; border:2px solid var(--card-border); }
+  .meter-bar-fill{ height:100%; background:linear-gradient(90deg,var(--pink),var(--lav)); width:0%; transition:width 1.2s ease; box-shadow:var(--glow); }
+
+  footer{ text-align:center; margin-top:30px; color:var(--muted); font-size:.85em; position:relative; z-index:1; }
+  .floating-hearts{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+
+  /* Memories */
+  .mem-form{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+  .mem-form input, .mem-form textarea{ padding:9px 12px; border-radius:10px; border:2px solid rgba(127,224,196,.4); font-family:inherit; width:100%; }
+  .mem-form .full{ grid-column:1/-1; }
+  .mem-form textarea{ resize:vertical; min-height:50px; }
+  .timeline{ position:relative; margin-top:10px; padding-left:28px; }
+  .timeline::before{ content:""; position:absolute; left:9px; top:6px; bottom:6px; width:2px; background:linear-gradient(var(--pink), transparent); opacity:.35; }
+  .memory-card{ position:relative; background:var(--card-bg); border:1.5px solid var(--card-border); border-radius:18px; padding:16px; margin-bottom:16px; box-shadow:0 4px 20px rgba(0,0,0,.35); }
+  .memory-card::before{
+    content:"🌸"; position:absolute; left:-28px; top:14px; font-size:1.15em;
+    filter: drop-shadow(0 0 4px rgba(255,150,190,.6)) drop-shadow(0 0 10px rgba(255,150,190,.4));
+    animation: glowPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes glowPulse{ 0%,100%{ filter: drop-shadow(0 0 3px rgba(255,150,190,.55)) drop-shadow(0 0 7px rgba(255,150,190,.3)); } 50%{ filter: drop-shadow(0 0 6px rgba(255,150,190,.95)) drop-shadow(0 0 16px rgba(255,150,190,.6)); } }
+  .memory-card .m-date{ font-weight:800; color:var(--pink); font-size:.95em; }
+  .memory-card .m-loc{ color:var(--lav); font-size:.85em; font-weight:700; margin-bottom:6px; }
+  .memory-card img{ max-width:100%; border-radius:12px; margin:8px 0; display:block; }
+  .memory-card .m-caption{ font-weight:700; color:var(--ink); }
+  .memory-card .m-note{ color:var(--muted); font-size:.92em; margin-top:4px; }
+  .memory-card .m-del{ position:absolute; top:10px; right:12px; background:none; border:none; color:var(--peach); cursor:pointer; font-size:1.1em; }
+  .empty-hint{ text-align:center; color:var(--muted); padding:20px; }
+
+  /* Mailbox */
+  .mailbox-wrap{ text-align:center; }
+  .mailbox-icon{ font-size:3.4em; filter:drop-shadow(0 0 10px rgba(255,140,180,.4)); }
+  .compose-box{ background:rgba(255,255,255,.05); border:2px dashed var(--card-border); border-radius:16px; padding:16px; margin:16px 0; text-align:left; }
+  .compose-box textarea{ width:100%; border-radius:10px; border:2px solid var(--card-border); padding:10px; font-family:inherit; min-height:70px; }
+  .compose-row{ display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+  .compose-row input[type=date]{ padding:8px 10px; border-radius:10px; border:2px solid var(--card-border); font-family:inherit; }
+  .envelope-list{ display:flex; flex-direction:column; gap:10px; text-align:left; }
+  .envelope{ background:var(--card-bg); border:1.5px solid rgba(183,155,255,.35); border-radius:16px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; color:var(--ink); }
+  .envelope.locked{ opacity:.6; cursor:not-allowed; border-color:rgba(255,255,255,.12); }
+  .envelope .e-meta{ font-size:.8em; color:var(--muted); font-weight:700; }
+  .envelope-open{ background:rgba(255,255,255,.05); border:1.5px solid var(--pink); border-radius:16px; padding:18px; margin-top:10px; white-space:pre-wrap; color:var(--ink); box-shadow:var(--glow); }
+  .e-del{ background:none; border:none; color:var(--peach); cursor:pointer; font-size:1em; margin-left:10px; }
+  .sync-note{ font-size:.78em; color:var(--muted); margin-top:14px; text-align:center; }
+
+  /* Chat */
+  .room-code-bar{ background:rgba(255,255,255,.05); border:2px dashed var(--card-border); border-radius:12px; padding:10px 14px; font-size:.9em; display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; color:var(--ink); }
+  .chat-messages{ height:280px; overflow-y:auto; border:1.5px solid rgba(183,155,255,.35); border-radius:14px; padding:12px; background:rgba(255,255,255,.03); display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+  .chat-bubble{ max-width:75%; padding:8px 12px; border-radius:14px; font-size:.92em; word-wrap:break-word; }
+  .chat-bubble.mine{ align-self:flex-end; background:linear-gradient(135deg,var(--pink),var(--pink-dark)); color:#1a0f24; }
+  .chat-bubble.theirs{ align-self:flex-start; background:rgba(255,255,255,.06); border:1.5px solid rgba(183,155,255,.35); color:var(--ink); }
+  .chat-sender{ font-size:.7em; font-weight:800; opacity:.7; margin-bottom:2px; }
+  #chatName{ width:100%; padding:9px 12px; border-radius:10px; border:2px solid rgba(183,155,255,.4); font-family:inherit; }
+</style>
+</head>
+<body>
+
+<div class="stars-layer s1"></div>
+<div class="stars-layer s2"></div>
+<div class="petals" id="petalsContainer"></div>
+
+<header>
+  <h1>Us, Playing<span class="jp-flourish">夜空 ・ 桜 ・ 二人</span></h1>
+  <div class="sub">a playful little world for two 💕</div>
+</header>
+
+<nav>
+  <button data-tab="home" class="active">🏠 Home</button>
+  <button data-tab="spin">🎡 Date Spinner</button>
+  <button data-tab="td">🎴 Truth or Dare</button>
+  <button data-tab="swipe">💫 This or That</button>
+  <button data-tab="letter">✍️ Love Letter</button>
+  <button data-tab="doodle">🎨 Doodle for Two</button>
+  <button data-tab="memories">📸 Our Memories</button>
+  <button data-tab="mailbox">📮 Secret Messages</button>
+  <button data-tab="chat">💬 Chat Room</button>
+  <button data-tab="meter">💌 Love Meter</button>
+</nav>
+
+<main>
+
+  <section id="home">
+    <div class="card-title">Welcome 💕</div>
+    <div class="card-jp">a little love world just for you two</div>
+    <p>🎡 <b>Date Spinner</b> — spin the wheel to pick tonight's date idea (edit the list to make it yours).<br>
+    🎴 <b>Truth or Dare</b> — draw a card, get a little romantic/playful prompt.<br>
+    💫 <b>This or That</b> — swipe through fun couple preferences, see your vibe match at the end.<br>
+    ✍️ <b>Love Letter</b> — fill in a few words, get a silly personalized love letter to send.<br>
+    🎨 <b>Doodle for Two</b> — draw something sweet together on the same screen.<br>
+    📸 <b>Our Memories</b> — build a timeline of moments together, with photos and tiny stories.<br>
+    📮 <b>Secret Messages</b> — leave each other notes, some open right away, some locked until a date.<br>
+    💬 <b>Chat Room</b> — an actual back-and-forth chat, just for you two.<br>
+    💌 <b>Love Meter</b> — type both your names for a playful love %.</p>
+    <p style="color:#b6a0c4">have fun~ 🌸</p>
+  </section>
+
+  <!-- DATE SPINNER -->
+  <section id="spin" class="hidden">
+    <div class="card-title">Date Night Spinner 🎡</div>
+    <div class="card-jp">spin to decide what you're doing tonight</div>
+    <div class="wheel-wrap">
+      <div class="wheel-pointer">📍</div>
+      <canvas id="wheel" width="280" height="280"></canvas>
+    </div>
+    <div class="wheel-result" id="wheelResult"></div>
+    <div class="center"><button class="btn btn-pink" onclick="spinWheel()">Spin! 🌀</button></div>
+    <p style="font-size:.85em;color:#b6a0c4;margin-top:16px;">Edit your options (one per line):</p>
+    <textarea id="wheelOptions" rows="6">🎬 Watch the same movie tonight
+🎮 Challenge each other to a game
+🎨 Draw each other
+🎧 Make a 3-song playlist for each other
+☕ Have a 20-minute video-call coffee date
+📸 Send each other a photo from your day
+🍜 Eat the same food while on call
+🎤 Sing a song for each other
+🧑‍💻 Build something tiny together
+🌌 Go outside and stargaze together on call
+💌 Write each other a tiny note
+🗺️ Plan your first real date together
+🎱 Rematch the pool game</textarea>
+    <div class="center" style="margin-top:10px;"><button class="btn btn-mint" onclick="drawWheel()">Update Wheel 🔄</button></div>
+  </section>
+
+  <!-- TRUTH OR DARE -->
+  <section id="td" class="hidden">
+    <div class="card-title">Truth or Dare 🎴</div>
+    <div class="card-jp">couple edition — sweet, playful, a little cheeky</div>
+    <div class="td-buttons">
+      <button class="btn btn-lav" onclick="drawCard('truth')">💭 Truth</button>
+      <button class="btn btn-peach" onclick="drawCard('dare')">🔥 Dare</button>
+    </div>
+    <div class="card-flip">
+      <div class="card-inner" id="tdCardInner">
+        <div class="card-face card-front" id="tdFront">💕</div>
+        <div class="card-face card-back" id="tdBack">Pick truth or dare above!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THIS OR THAT -->
+  <section id="swipe" class="hidden">
+    <div class="card-title">This or That 💫</div>
+    <div class="card-jp">answer through the deck — if you're both in the same room, we'll show you your match</div>
+    <div class="sync-note" id="totRoomNotice" style="margin-top:0;margin-bottom:10px;"></div>
+    <input type="text" id="totName" placeholder="Your name">
+    <div class="swipe-progress" id="swipeProgress"></div>
+    <div class="swipe-card" id="swipeCard"></div>
+    <div class="center" id="swipeRestartWrap" style="display:none;margin-top:14px;">
+      <button class="btn btn-pink" onclick="startSwipe()">Play Again 🔁</button>
+    </div>
+  </section>
+
+  <!-- LOVE LETTER -->
+  <section id="letter" class="hidden">
+    <div class="card-title">Love Letter Generator ✍️</div>
+    <div class="card-jp">fill in the blanks, get a silly-sweet letter</div>
+    <div class="madlib-inputs">
+      <input id="ml-nickname" placeholder="Their nickname">
+      <input id="ml-adj" placeholder="An adjective (e.g. cozy)">
+      <input id="ml-place" placeholder="A place you love">
+      <input id="ml-food" placeholder="A favorite food">
+      <input id="ml-memory" placeholder="A fun memory (short)">
+      <input id="ml-animal" placeholder="A cute animal">
+    </div>
+    <div class="center"><button class="btn btn-peach" onclick="generateLetter()">Write the Letter 💌</button></div>
+    <div class="letter-paper" id="letterPaper" style="margin-top:16px;">Your letter will appear here~</div>
+  </section>
+
+  <!-- DOODLE -->
+  <section id="doodle" class="hidden">
+    <div class="card-title">Doodle for Two 🎨</div>
+    <div class="card-jp">draw something sweet — it syncs to your shared room and stays until either of you clears it</div>
+    <div id="doodleNoRoom">
+      <p style="color:#b6a0c4;">Doodles share the same room as Chat. Start or join a room first, then come back here.</p>
+      <div class="center"><button class="btn btn-pink" onclick="goToChatTab()">Set Up a Room</button></div>
+    </div>
+    <div id="doodleRoomArea" class="hidden">
+      <div class="doodle-tools">
+        <span class="swatch active" style="background:#ff5c8a" data-color="#ff5c8a"></span>
+        <span class="swatch" style="background:#c9a9ff" data-color="#c9a9ff"></span>
+        <span class="swatch" style="background:#8fe3d0" data-color="#8fe3d0"></span>
+        <span class="swatch" style="background:#ffc79a" data-color="#ffc79a"></span>
+        <span class="swatch" style="background:#4a2b3a" data-color="#4a2b3a"></span>
+        <button class="btn btn-lav" style="padding:6px 14px;" onclick="clearDoodle()">Clear for Both</button>
+      </div>
+      <canvas id="doodleCanvas" width="500" height="320"></canvas>
+      <div class="sync-note" id="doodleStatus"></div>
+    </div>
+  </section>
+
+  <!-- OUR MEMORIES -->
+  <section id="memories" class="hidden">
+    <div class="card-title">Our Memories 📸</div>
+    <div class="card-jp">a little timeline of you two, one moment at a time</div>
+    <div class="mem-form">
+      <input type="date" id="memDate">
+      <input type="text" id="memLocation" placeholder="Location">
+      <input type="text" id="memCaption" placeholder="Title (e.g. First Pool Game 🎱)" class="full">
+      <textarea id="memNote" placeholder="Tiny caption / who won / what happened" class="full"></textarea>
+      <div class="full">
+        <input type="file" id="memPhoto" accept="image/*">
+      </div>
+    </div>
+    <div class="center"><button class="btn btn-pink" onclick="addMemory()">Add to Timeline 💗</button></div>
+    <div class="timeline" id="timelineList"></div>
+    <div class="sync-note">Saved on this device/browser only. Use Export/Import below to share your timeline across devices.</div>
+    <div class="center" style="margin-top:10px;display:flex;gap:10px;justify-content:center;">
+      <button class="btn btn-mint" onclick="exportData('memories')">Export 📤</button>
+      <button class="btn btn-lav" onclick="importData('memories')">Import 📥</button>
+    </div>
+  </section>
+
+  <!-- SECRET MESSAGES -->
+  <section id="mailbox" class="hidden">
+    <div class="mailbox-wrap">
+      <div class="card-title">Secret Messages 📮</div>
+      <div class="card-jp">a tiny digital mailbox for the two of you</div>
+      <div class="mailbox-icon">📬</div>
+    </div>
+    <div class="compose-box">
+      <textarea id="msgText" placeholder="I saw something today that reminded me of you..."></textarea>
+      <div class="compose-row">
+        <label style="font-size:.85em;font-weight:700;color:#b6a0c4;">Open on (optional):</label>
+        <input type="date" id="msgOpenDate">
+        <button class="btn btn-peach" onclick="addMessage()" style="margin-left:auto;">Leave Message 💌</button>
+      </div>
+    </div>
+    <div class="envelope-list" id="mailboxList"></div>
+    <div id="mailboxReveal"></div>
+    <div class="sync-note">Saved on this device/browser only. Use Export/Import to share the mailbox across devices.</div>
+    <div class="center" style="margin-top:10px;display:flex;gap:10px;justify-content:center;">
+      <button class="btn btn-mint" onclick="exportData('messages')">Export 📤</button>
+      <button class="btn btn-lav" onclick="importData('messages')">Import 📥</button>
+    </div>
+  </section>
+
+  <!-- CHAT ROOM -->
+  <section id="chat" class="hidden">
+    <div class="card-title">Chat Room 💬</div>
+    <div class="card-jp">a little private room just for you two</div>
+    <div id="chatSetup">
+      <p>Start a new room, then send the code to your partner — or paste the code they sent you to join theirs.</p>
+      <div class="center"><button class="btn btn-pink" onclick="startRoom()">Start a New Room</button></div>
+      <p class="center" style="margin:14px 0 6px;color:#b6a0c4;">— or —</p>
+      <div class="compose-row" style="justify-content:center;">
+        <input type="text" id="joinCodeInput" placeholder="Paste room code" style="flex:1;max-width:300px;">
+        <button class="btn btn-mint" onclick="joinRoom()">Join Room</button>
+      </div>
+    </div>
+    <div id="chatRoom" class="hidden">
+      <div class="room-code-bar">
+        Room code: <b id="roomCodeDisplay"></b>
+        <button class="btn btn-lav" style="padding:6px 12px;font-size:.85em;" onclick="copyRoomCode()">Copy</button>
+        <button class="btn btn-peach" style="padding:6px 12px;font-size:.85em;margin-left:auto;" onclick="leaveRoom()">Leave Room</button>
+      </div>
+      <input type="text" id="chatName" placeholder="Your name (so we know who's who)" style="margin-bottom:10px;">
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="compose-row">
+        <input type="text" id="chatInput" placeholder="Type a message..." style="flex:1;" onkeydown="if(event.key==='Enter') sendChatMessage();">
+        <button class="btn btn-pink" onclick="sendChatMessage()">Send</button>
+      </div>
+      <div class="sync-note" id="chatStatus"></div>
+    </div>
+  </section>
+
+  <!-- AI METER -->
+  <section id="meter" class="hidden">
+    <div class="meter-wrap">
+      <div class="card-title">Love Meter 💌</div>
+      <div class="card-jp">just for fun — not real science, but cute!</div>
+      <input type="text" id="nameA" placeholder="Your name">
+      <br>
+      <input type="text" id="nameB" placeholder="Their name">
+      <br>
+      <button class="btn btn-pink" style="margin-top:10px;" onclick="calcMeter()">Check Ai % 💗</button>
+      <div class="meter-bar-bg"><div class="meter-bar-fill" id="meterFill"></div></div>
+      <div class="meter-result" id="meterResult"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>made with love for you two 🌸✨</footer>
+
+<script>
+// ---- Falling sakura petals (ambience only) ----
+(function spawnPetals(){
+  const container = document.getElementById('petalsContainer');
+  const petalEmojis = ['🌸','🌸','🌸','🌸'];
+  const count = 10;
+  for(let i=0;i<count;i++){
+    const p = document.createElement('span');
+    p.className = 'petal';
+    p.textContent = petalEmojis[i % petalEmojis.length];
+    const left = Math.random()*100;
+    const duration = 10 + Math.random()*10;
+    const delay = Math.random()*-20;
+    const size = 0.8 + Math.random()*0.9;
+    p.style.left = left + 'vw';
+    p.style.animationDuration = duration + 's';
+    p.style.animationDelay = delay + 's';
+    p.style.fontSize = size + 'em';
+    container.appendChild(p);
+  }
+})();
+
+// ---- Nav ----
+const tabs = document.querySelectorAll('nav button');
+const sections = ['home','spin','td','swipe','letter','doodle','memories','mailbox','chat','meter'];
+tabs.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    tabs.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    sections.forEach(s=> document.getElementById(s).classList.add('hidden'));
+    document.getElementById(btn.dataset.tab).classList.remove('hidden');
+    if(btn.dataset.tab==='spin' && !wheelInit){ wheelInit=true; drawWheel(); }
+    if(btn.dataset.tab==='swipe' && !swipeInit){ swipeInit=true; startSwipe(); }
+    if(btn.dataset.tab==='memories') renderTimeline();
+    if(btn.dataset.tab==='mailbox') renderMailbox();
+    if(btn.dataset.tab==='chat'){
+      const id = getRoomId();
+      if(id) enterRoom(id);
+    } else if(chatPollTimer){
+      clearInterval(chatPollTimer);
+      chatPollTimer = null;
+    }
+    if(btn.dataset.tab==='doodle'){
+      openDoodleTab();
+    } else if(doodlePollTimer){
+      clearInterval(doodlePollTimer);
+      doodlePollTimer = null;
+    }
+    if(btn.dataset.tab!=='swipe' && swipePollTimer){
+      clearInterval(swipePollTimer);
+      swipePollTimer = null;
+    }
+  });
+});
+function goToChatTab(){
+  document.querySelector('nav button[data-tab="chat"]').click();
+}
+
+// ---- Date Spinner ----
+let wheelInit=false, wheelOptionsArr=[], wheelRotation=0, wheelColors=['#ff8fb3','#c9a9ff','#8fe3d0','#ffc79a','#ff5c8a','#b088d9','#6fd6c1','#ffab73'];
+function drawWheel(){
+  const raw = document.getElementById('wheelOptions').value.trim().split('\n').filter(l=>l.trim());
+  wheelOptionsArr = raw;
+  const canvas = document.getElementById('wheel');
+  const ctx = canvas.getContext('2d');
+  const cx=140, cy=140, r=136;
+  ctx.clearRect(0,0,280,280);
+  const n = wheelOptionsArr.length;
+  const slice = 2*Math.PI/n;
+  for(let i=0;i<n;i++){
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.fillStyle = wheelColors[i % wheelColors.length];
+    ctx.arc(cx,cy,r, i*slice, (i+1)*slice);
+    ctx.closePath();
+    ctx.fill();
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.rotate(i*slice + slice/2);
+    ctx.textAlign='right';
+    ctx.fillStyle='#fff';
+    ctx.font='bold 13px "Baloo 2", sans-serif';
+    ctx.fillText(wheelOptionsArr[i].slice(0,18), r-14, 5);
+    ctx.restore();
+  }
+  document.getElementById('wheelResult').textContent='';
+}
+function spinWheel(){
+  if(wheelOptionsArr.length===0) return;
+  const n = wheelOptionsArr.length;
+  const sliceDeg = 360/n;
+  const randomExtra = Math.random()*360;
+  const spins = 6*360;
+  wheelRotation += spins + randomExtra;
+  const canvas = document.getElementById('wheel');
+  canvas.style.transform = `rotate(${wheelRotation}deg)`;
+  document.getElementById('wheelResult').textContent = '';
+  setTimeout(()=>{
+    const finalAngle = wheelRotation % 360;
+    // pointer at top (0deg), wheel rotates clockwise; slice under pointer:
+    const effective = (360 - finalAngle + 90) % 360; // adjust for canvas 0deg = right
+    const idx = Math.floor(effective / sliceDeg) % n;
+    document.getElementById('wheelResult').textContent = `✨ ${wheelOptionsArr[idx]} ✨`;
+  }, 3600);
+}
+
+// ---- Truth or Dare ----
+const truths = [
+  "What's a small thing I do that makes you feel most loved?",
+  "What's your favorite memory of us so far?",
+  "What's one thing you find irresistibly cute about me?",
+  "If we could teleport anywhere right now, where and why?",
+  "What's a silly nickname you've secretly thought of for me?",
+  "What song reminds you of us?",
+  "What's one thing you want us to try together this year?",
+  "When did you first realize you liked me?",
+  "What was the first thing you found attractive about me?",
+  "What's one thing I do that makes you smile instantly?",
+  "What do you miss about me when we're not talking?",
+  "What's one thing you've always wanted to do with me?",
+  "What was going through your mind when you first confessed? 👀",
+  "What's one little thing about me you secretly adore?",
+  "If we could spend an entire day together right now, what would we do?",
+  "What song reminds you of me?",
+  "What's one moment between us that you'll never forget?",
+  "What's something about us that makes you happy?",
+  "If you had to describe us in three words, what would they be?",
+  "What are you most looking forward to experiencing with me?",
+  "What's the cutest thing you think I've ever done?",
+  "Tell me something you feel I need to change about myself — the quality you like least in me.",
+  "What's something you'd ask me for, if you already knew I'd say yes?",
+  "Where's the place you'd want to go when you're feeling low or stressed?",
+  "What's a secret about you that you'd only ever share with your person?",
+  "What's the thing you fear the most?"
+];
+const dares = [
+  "Send me the cheesiest compliment you can think of, right now.",
+  "Do your best impression of me for 15 seconds.",
+  "Text me a voice message singing our song.",
+  "Plan our next date in the next 60 seconds, out loud.",
+  "Give me three compliments without repeating a word.",
+  "Recreate our first photo together, pose and all.",
+  "Write a two-line poem about me right now.",
+  "Send me a song that reminds you of us.",
+  "Write me a tiny 2-line love note.",
+  "Send me a photo of something around you that reminded you of me.",
+  "Draw a tiny picture of us and send it.",
+  "Make me a 3-song mini playlist.",
+  "Tell me one thing you want us to do when we finally meet.",
+  "Give me a nickname right now and use it for the rest of the day.",
+  "Write \"I like you\" without using the words \"I like you.\"",
+  "Dance to your favorite song and post it as a reel.",
+  "Make scrambled eggs, right now.",
+  "Send the silliest photo you've ever taken.",
+  "Find my mobile number.",
+  "Watch all the Harry Potter movies in one stretch."
+];
+function drawCard(type){
+  const list = type==='truth' ? truths : dares;
+  const pick = list[Math.floor(Math.random()*list.length)];
+  const inner = document.getElementById('tdCardInner');
+  inner.classList.remove('flipped');
+  document.getElementById('tdFront').textContent = type==='truth' ? '💭 Truth' : '🔥 Dare';
+  document.getElementById('tdBack').textContent = pick;
+  void inner.offsetWidth; // reflow
+  setTimeout(()=> inner.classList.add('flipped'), 80);
+}
+
+// ---- This or That (with room-based match checking) ----
+let swipeInit=false, swipeQs=[], swipeIdx=0, swipeChoices=[], swipePollTimer=null;
+const swipeBank = [
+  ["Hug 🤗","Holding hands 🤝"],
+  ["Good morning texts 🌅","Goodnight calls 🌙"],
+  ["Long calls 📞","Random texts 💬"],
+  ["Movie night 🎬","Game night 🎮"],
+  ["Sunset date 🌅","Stargazing date 🌌"],
+  ["Coffee date ☕","Dinner date 🍽️"],
+  ["Beach date 🌊","Mountain date 🏔️"],
+  ["Stay in & cuddle 🛋️","Go out & explore 🌆"],
+  ["Surprise date 🎁","Planned date 📅"],
+  ["Love letters 💌","Voice messages 🎙️"],
+  ["Photos together 📸","Videos together 🎥"],
+  ["Matching outfits 👕","Matching wallpapers 📱"],
+  ["Call all night 🌙","Text all day 💬"],
+  ["Cook together 🍳","Order food together 🍕"],
+  ["Quiet time together 🤍","Non-stop talking 😂"],
+  ["Rematch 🎱","Admit defeat 🏳️"],
+  ["Build together 💻","Play together 🎮"],
+  ["Sakura date 🌸","Night date 🌙"],
+  ["Visit my city 📍","Meet somewhere new 🗺️"],
+  ["Our first movie 🎬","Our first game 🎮"],
+  ["Matching wallpaper 📱","Matching profile picture 🖼️"]
+];
+function startSwipe(){
+  swipeQs = swipeBank; // fixed order for everyone, so answers line up for matching
+  swipeIdx = 0; swipeChoices = [];
+  document.getElementById('swipeRestartWrap').style.display='none';
+  const id = getRoomId();
+  document.getElementById('totRoomNotice').textContent = id
+    ? "You're in a shared room — finish the deck and we'll compare with your partner's answers."
+    : "Not in a shared room yet — you can still play, but start/join a room from Chat Room to compare answers.";
+  const savedName = localStorage.getItem(CHAT_KEY_NAME);
+  if(savedName) document.getElementById('totName').value = savedName;
+  if(swipePollTimer){ clearInterval(swipePollTimer); swipePollTimer=null; }
+  renderSwipe();
+}
+function renderSwipe(){
+  const cardEl = document.getElementById('swipeCard');
+  if(swipeIdx >= swipeQs.length){
+    document.getElementById('swipeProgress').textContent='';
+    finishSwipe();
+    return;
+  }
+  document.getElementById('swipeProgress').textContent = `${swipeIdx+1} / ${swipeQs.length}`;
+  const [a,b] = swipeQs[swipeIdx];
+  cardEl.innerHTML = `
+    <div class="swipe-q">Which one?</div>
+    <div class="swipe-opts">
+      <button onclick="pickSwipe('${a.replace(/'/g,"\\'")}')">${a}</button>
+      <button onclick="pickSwipe('${b.replace(/'/g,"\\'")}')">${b}</button>
+    </div>`;
+}
+function pickSwipe(choice){
+  swipeChoices.push(choice);
+  swipeIdx++;
+  renderSwipe();
+}
+function finishSwipe(){
+  const cardEl = document.getElementById('swipeCard');
+  const id = getRoomId();
+  if(!id){
+    cardEl.innerHTML = `<div class="swipe-q">You picked:</div><div style="text-align:left;">${swipeChoices.map(c=>'💗 '+escapeHtml(c)).join('<br>')}</div>`;
+    document.getElementById('swipeRestartWrap').style.display='block';
+    return;
+  }
+  const name = document.getElementById('totName').value.trim();
+  if(!name){
+    cardEl.innerHTML = `<div class="swipe-q">Type your name above first, then hit Play Again — your partner needs to know whose answers are whose!</div>`;
+    document.getElementById('swipeRestartWrap').style.display='block';
+    return;
+  }
+  localStorage.setItem(CHAT_KEY_NAME, name);
+  cardEl.innerHTML = `<div class="swipe-q">Saving your answers...</div>`;
+  submitThisOrThat(id, name).then(()=>{
+    cardEl.innerHTML = `<div class="swipe-q">Saved! Waiting for your partner to finish their deck...</div>`;
+    if(swipePollTimer) clearInterval(swipePollTimer);
+    checkForMatch(id, name);
+    swipePollTimer = setInterval(()=>checkForMatch(id, name), 4000);
+  });
+}
+async function submitThisOrThat(id, name){
+  try{
+    const res = await fetch(`${CHAT_API}/${id}`);
+    const data = await res.json();
+    const thisOrThat = data.thisOrThat || {};
+    thisOrThat[name.toLowerCase()] = { name, answers: swipeChoices };
+    await fetch(`${CHAT_API}/${id}`, {
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ messages: data.messages || [], doodle: data.doodle || [], thisOrThat })
+    });
+  }catch(e){
+    document.getElementById('swipeCard').innerHTML = `<div class="swipe-q">Could not save your answers — check your connection and hit Play Again to retry.</div>`;
+    document.getElementById('swipeRestartWrap').style.display='block';
+  }
+}
+async function checkForMatch(id, myName){
+  try{
+    const res = await fetch(`${CHAT_API}/${id}`);
+    const data = await res.json();
+    const thisOrThat = data.thisOrThat || {};
+    const mine = thisOrThat[myName.toLowerCase()];
+    const partner = Object.values(thisOrThat).find(e => e.name.toLowerCase() !== myName.toLowerCase());
+    if(mine && partner){
+      if(swipePollTimer){ clearInterval(swipePollTimer); swipePollTimer=null; }
+      renderMatchResults(mine, partner);
+    }
+  }catch(e){ /* keep quietly retrying on next tick */ }
+}
+function renderMatchResults(mine, partner){
+  let matchCount = 0;
+  const rows = swipeQs.map((pair, i)=>{
+    const myAns = mine.answers[i] || '—';
+    const theirAns = partner.answers[i] || '—';
+    const isMatch = myAns === theirAns;
+    if(isMatch) matchCount++;
+    return `<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--card-border);">
+      <span style="flex:1;">${escapeHtml(myAns)}</span>
+      <span style="width:70px;text-align:center;">${isMatch ? '💚 Match' : '—'}</span>
+      <span style="flex:1;text-align:right;">${escapeHtml(theirAns)}</span>
+    </div>`;
+  }).join('');
+  document.getElementById('swipeCard').innerHTML = `
+    <div class="swipe-q">${matchCount} / ${swipeQs.length} matched! 💕</div>
+    <div style="text-align:left;font-size:.85em;max-height:340px;overflow-y:auto;">${rows}</div>
+  `;
+  document.getElementById('swipeRestartWrap').style.display='block';
+}
+
+// ---- Love Letter ----
+function generateLetter(){
+  const nickname = document.getElementById('ml-nickname').value.trim() || 'you';
+  const adj = document.getElementById('ml-adj').value.trim() || 'wonderful';
+  const place = document.getElementById('ml-place').value.trim() || 'that little café';
+  const food = document.getElementById('ml-food').value.trim() || 'dumplings';
+  const memory = document.getElementById('ml-memory').value.trim() || 'the day we got lost and laughed the whole time';
+  const animal = document.getElementById('ml-animal').value.trim() || 'otter';
+
+  const templates = [
+`My dearest ${nickname},
+
+Every time I see you I think: how did I get this lucky? You're the most ${adj} person I know, and honestly a little bit of a menace (the good kind).
+
+I keep thinking about ${memory} — my cheeks still hurt from laughing. Let's go back to ${place} soon, and this time we split the ${food} fairly (no stealing my share).
+
+You're my favorite ${animal} and my favorite person. Forever yours, always scheming our next adventure.
+
+— always yours 💕`,
+`Hey ${nickname}~
+
+Just a quick note to say you're stuck with me. You're ${adj}, a little chaotic, and somehow exactly what I didn't know I needed.
+
+I still think about ${memory} more than I'll admit. Can we go back to ${place}? I'll bring the ${food}, you bring the terrible jokes.
+
+You're my ${animal}, my favorite person to do absolutely nothing with. I love you.
+
+— yours, always 💌`
+  ];
+  const chosen = templates[Math.floor(Math.random()*templates.length)];
+  document.getElementById('letterPaper').textContent = chosen;
+}
+
+// ---- Doodle for Two (synced through the shared room) ----
+let doodleInit=false, doodleColor='#ff5c8a', drawing=false, doodlePollTimer=null;
+let doodleAllStrokes=[], doodlePendingUpload=[], currentStroke=null;
+
+function openDoodleTab(){
+  const id = getRoomId();
+  if(!id){
+    document.getElementById('doodleNoRoom').classList.remove('hidden');
+    document.getElementById('doodleRoomArea').classList.add('hidden');
+    if(doodlePollTimer){ clearInterval(doodlePollTimer); doodlePollTimer=null; }
+    return;
+  }
+  document.getElementById('doodleNoRoom').classList.add('hidden');
+  document.getElementById('doodleRoomArea').classList.remove('hidden');
+  if(!doodleInit){ doodleInit=true; initDoodleCanvas(); }
+  fetchDoodle();
+  if(doodlePollTimer) clearInterval(doodlePollTimer);
+  doodlePollTimer = setInterval(syncDoodle, 4000);
+}
+
+function initDoodleCanvas(){
+  const canvas = document.getElementById('doodleCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=5;
+  function pos(e){
+    const rect = canvas.getBoundingClientRect();
+    const cx = (e.touches? e.touches[0].clientX : e.clientX) - rect.left;
+    const cy = (e.touches? e.touches[0].clientY : e.clientY) - rect.top;
+    return {x:cx, y:cy};
+  }
+  function start(e){
+    drawing=true;
+    const p=pos(e);
+    currentStroke = { color: doodleColor, points: [p] };
+    ctx.beginPath(); ctx.moveTo(p.x,p.y);
+    e.preventDefault();
+  }
+  function move(e){
+    if(!drawing) return;
+    const p=pos(e);
+    currentStroke.points.push(p);
+    ctx.strokeStyle=doodleColor; ctx.lineTo(p.x,p.y); ctx.stroke();
+    e.preventDefault();
+  }
+  function end(){
+    if(drawing && currentStroke && currentStroke.points.length>1){
+      doodleAllStrokes.push(currentStroke);
+      doodlePendingUpload.push(currentStroke);
+      uploadPendingDoodle(); // save immediately, don't wait for the poll timer
+    }
+    drawing=false;
+    currentStroke=null;
+  }
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start, {passive:false});
+  canvas.addEventListener('touchmove', move, {passive:false});
+  canvas.addEventListener('touchend', end);
+
+  document.querySelectorAll('.swatch').forEach(s=>{
+    s.addEventListener('click', ()=>{
+      document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));
+      s.classList.add('active');
+      doodleColor = s.dataset.color;
+    });
+  });
+}
+
+function redrawDoodle(){
+  const canvas = document.getElementById('doodleCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=5;
+  doodleAllStrokes.forEach(stroke=>{
+    if(!stroke.points || stroke.points.length<2) return;
+    ctx.strokeStyle = stroke.color || '#ff5c8a';
+    ctx.beginPath();
+    ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
+    for(let i=1;i<stroke.points.length;i++) ctx.lineTo(stroke.points[i].x, stroke.points[i].y);
+    ctx.stroke();
+  });
+}
+
+async function fetchDoodle(){
+  const id = getRoomId();
+  if(!id) return;
+  try{
+    const res = await fetch(`${CHAT_API}/${id}`);
+    if(!res.ok) throw new Error('room not found');
+    const data = await res.json();
+    doodleAllStrokes = data.doodle || [];
+    redrawDoodle();
+    document.getElementById('doodleStatus').textContent = 'Synced with your shared room.';
+  }catch(e){
+    document.getElementById('doodleStatus').textContent = 'Could not reach the room — will keep retrying.';
+  }
+}
+
+let doodleUploadInFlight = false;
+async function uploadPendingDoodle(){
+  const id = getRoomId();
+  if(!id || doodlePendingUpload.length===0 || doodleUploadInFlight) return;
+  doodleUploadInFlight = true;
+  const toUpload = doodlePendingUpload.slice();
+  doodlePendingUpload = [];
+  try{
+    const res = await fetch(`${CHAT_API}/${id}`);
+    if(!res.ok) throw new Error('room not found');
+    const data = await res.json();
+    const remoteDoodle = data.doodle || [];
+    const merged = remoteDoodle.concat(toUpload);
+    await fetch(`${CHAT_API}/${id}`, {
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ messages: data.messages || [], doodle: merged, thisOrThat: data.thisOrThat || {} })
+    });
+    doodleAllStrokes = merged;
+    document.getElementById('doodleStatus').textContent = 'Saved to your shared room.';
+  }catch(e){
+    // put the strokes back so the next attempt retries them
+    doodlePendingUpload = toUpload.concat(doodlePendingUpload);
+    document.getElementById('doodleStatus').textContent = 'Could not save yet — will retry.';
+  }finally{
+    doodleUploadInFlight = false;
+  }
+}
+
+async function syncDoodle(){
+  const id = getRoomId();
+  if(!id) return;
+  if(doodlePendingUpload.length>0){
+    await uploadPendingDoodle();
+    return;
+  }
+  try{
+    const res = await fetch(`${CHAT_API}/${id}`);
+    if(!res.ok) throw new Error('room not found');
+    const data = await res.json();
+    const remoteDoodle = data.doodle || [];
+    if(remoteDoodle.length !== doodleAllStrokes.length){
+      doodleAllStrokes = remoteDoodle;
+      redrawDoodle();
+    }
+    document.getElementById('doodleStatus').textContent = 'Synced with your shared room.';
+  }catch(e){
+    document.getElementById('doodleStatus').textContent = 'Could not sync — will keep retrying.';
+  }
+}
+
+async function clearDoodle(){
+  doodleAllStrokes = [];
+  doodlePendingUpload = [];
+  redrawDoodle();
+  const id = getRoomId();
+  if(!id) return;
+  try{
+    const res = await fetch(`${CHAT_API}/${id}`);
+    const data = await res.json();
+    await fetch(`${CHAT_API}/${id}`, {
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ messages: data.messages || [], doodle: [], thisOrThat: data.thisOrThat || {} })
+    });
+  }catch(e){
+    alert('Cleared on your screen, but could not clear it on the shared room — try again once your connection is back.');
+  }
+}
+
+// ---- Our Memories ----
+function loadMemories(){ try{ return JSON.parse(localStorage.getItem('futari_memories')||'[]'); }catch(e){ return []; } }
+function saveMemories(arr){ localStorage.setItem('futari_memories', JSON.stringify(arr)); }
+function fmtDate(iso){
+  if(!iso) return '';
+  const d = new Date(iso + 'T00:00:00');
+  return d.toLocaleDateString(undefined, {day:'2-digit', month:'short', year:'numeric'});
+}
+function addMemory(){
+  const date = document.getElementById('memDate').value;
+  const location = document.getElementById('memLocation').value.trim();
+  const caption = document.getElementById('memCaption').value.trim();
+  const note = document.getElementById('memNote').value.trim();
+  const fileInput = document.getElementById('memPhoto');
+  if(!date || !caption){ alert('Add at least a date and a title!'); return; }
+  const finish = (photoData)=>{
+    const memories = loadMemories();
+    memories.push({ id: Date.now(), date, location, caption, note, photo: photoData || null });
+    saveMemories(memories);
+    document.getElementById('memDate').value='';
+    document.getElementById('memLocation').value='';
+    document.getElementById('memCaption').value='';
+    document.getElementById('memNote').value='';
+    fileInput.value='';
+    renderTimeline();
+  };
+  if(fileInput.files && fileInput.files[0]){
+    const reader = new FileReader();
+    reader.onload = e => finish(e.target.result);
+    reader.readAsDataURL(fileInput.files[0]);
+  } else {
+    finish(null);
+  }
+}
+function deleteMemory(id){
+  saveMemories(loadMemories().filter(m=>m.id!==id));
+  renderTimeline();
+}
+function renderTimeline(){
+  const list = loadMemories().sort((a,b)=> new Date(b.date) - new Date(a.date));
+  const el = document.getElementById('timelineList');
+  if(list.length===0){ el.innerHTML = '<div class="empty-hint">No memories yet — add your first one above 💕</div>'; return; }
+  el.innerHTML = list.map(m => `
+    <div class="memory-card">
+      <button class="m-del" onclick="deleteMemory(${m.id})" title="Delete">✕</button>
+      <div class="m-date">${fmtDate(m.date)}</div>
+      ${m.location ? `<div class="m-loc">📍 ${escapeHtml(m.location)}</div>` : ''}
+      ${m.photo ? `<img src="${m.photo}" alt="memory photo">` : ''}
+      <div class="m-caption">${escapeHtml(m.caption)}</div>
+      ${m.note ? `<div class="m-note">${escapeHtml(m.note)}</div>` : ''}
+    </div>
+  `).join('');
+}
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+// ---- Secret Messages (mailbox) ----
+function loadMessages(){ try{ return JSON.parse(localStorage.getItem('futari_messages')||'[]'); }catch(e){ return []; } }
+function saveMessages(arr){ localStorage.setItem('futari_messages', JSON.stringify(arr)); }
+function addMessage(){
+  const text = document.getElementById('msgText').value.trim();
+  const openDate = document.getElementById('msgOpenDate').value || null;
+  if(!text){ alert('Write a little message first!'); return; }
+  const messages = loadMessages();
+  messages.push({ id: Date.now(), text, openDate, opened:false });
+  saveMessages(messages);
+  document.getElementById('msgText').value='';
+  document.getElementById('msgOpenDate').value='';
+  renderMailbox();
+}
+function isLocked(msg){
+  if(!msg.openDate) return false;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const open = new Date(msg.openDate + 'T00:00:00');
+  return open > today;
+}
+function renderMailbox(){
+  const list = loadMessages().sort((a,b)=> b.id - a.id);
+  const el = document.getElementById('mailboxList');
+  document.getElementById('mailboxReveal').innerHTML = '';
+  if(list.length===0){ el.innerHTML = '<div class="empty-hint">Your mailbox is empty — leave the first message above 💌</div>'; return; }
+  el.innerHTML = list.map(m => {
+    const locked = isLocked(m);
+    if(locked){
+      return `<div class="envelope locked">
+        <span>🔒 Locked message</span>
+        <span class="e-meta">Opens on ${fmtDate(m.openDate)}</span>
+      </div>`;
+    }
+    return `<div class="envelope" onclick="openMessage(${m.id})">
+      <span>${m.opened ? '📖 Message' : '💌 New message!'}</span>
+      <span class="e-meta">${m.openDate ? 'Opened '+fmtDate(m.openDate) : 'Tap to open'}
+        <button class="e-del" onclick="event.stopPropagation(); deleteMessage(${m.id})" title="Delete">✕</button>
+      </span>
+    </div>`;
+  }).join('');
+}
+function openMessage(id){
+  const messages = loadMessages();
+  const msg = messages.find(m=>m.id===id);
+  if(!msg || isLocked(msg)) return;
+  msg.opened = true;
+  saveMessages(messages);
+  document.getElementById('mailboxReveal').innerHTML = `<div class="envelope-open">${escapeHtml(msg.text)}</div>`;
+  renderMailbox();
+}
+function deleteMessage(id){
+  saveMessages(loadMessages().filter(m=>m.id!==id));
+  document.getElementById('mailboxReveal').innerHTML = '';
+  renderMailbox();
+}
+
+// ---- Export / Import (for syncing across devices) ----
+function exportData(kind){
+  const key = kind==='memories' ? 'futari_memories' : 'futari_messages';
+  const data = localStorage.getItem(key) || '[]';
+  const blob = new Blob([data], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (kind==='memories' ? 'our-memories' : 'secret-messages') + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+function importData(kind){
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json,application/json';
+  input.onchange = () => {
+    const file = input.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try{
+        const incoming = JSON.parse(e.target.result);
+        const key = kind==='memories' ? 'futari_memories' : 'futari_messages';
+        const existing = JSON.parse(localStorage.getItem(key) || '[]');
+        const existingIds = new Set(existing.map(x=>x.id));
+        const merged = existing.concat(incoming.filter(x=>!existingIds.has(x.id)));
+        localStorage.setItem(key, JSON.stringify(merged));
+        if(kind==='memories') renderTimeline(); else renderMailbox();
+        alert('Imported! Merged with what was already here.');
+      }catch(err){
+        alert("That file didn't look right — make sure it's an exported JSON file.");
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+// ---- Chat Room (near-real-time, backed by a free public JSON store) ----
+const CHAT_KEY_ROOM = 'futari_chat_room';
+const CHAT_KEY_NAME = 'futari_chat_name';
+const CHAT_API = 'https://jsonblob.com/api/jsonBlob';
+let chatPollTimer = null;
+
+function getRoomId(){ return localStorage.getItem(CHAT_KEY_ROOM); }
+
+async function startRoom(){
+  try{
+    const res = await fetch(CHAT_API, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({messages:[], doodle:[], thisOrThat:{}})
+    });
+    if(!res.ok) throw new Error('status ' + res.status);
+    const loc = res.headers.get('Location') || res.url;
+    const id = loc.split('/').pop();
+    localStorage.setItem(CHAT_KEY_ROOM, id);
+    enterRoom(id);
+  }catch(e){
+    alert('Could not create a room — check your internet connection and try again. (' + e.message + ')');
+  }
+}
+function joinRoom(){
+  const code = document.getElementById('joinCodeInput').value.trim();
+  if(!code) return;
+  localStorage.setItem(CHAT_KEY_ROOM, code);
+  enterRoom(code);
+}
+function enterRoom(id){
+  document.getElementById('chatSetup').classList.add('hidden');
+  document.getElementById('chatRoom').classList.remove('hidden');
+  document.getElementById('roomCodeDisplay').textContent = id;
+  const savedName = localStorage.getItem(CHAT_KEY_NAME);
+  if(savedName) document.getElementById('chatName').value = savedName;
+  fetchChat();
+  if(chatPollTimer) clearInterval(chatPollTimer);
+  chatPollTimer = setInterval(fetchChat, 4000);
+}
+function leaveRoom(){
+  localStorage.removeItem(CHAT_KEY_ROOM);
+  if(chatPollTimer){ clearInterval(chatPollTimer); chatPollTimer = null; }
+  document.getElementById('chatRoom').classList.add('hidden');
+  document.getElementById('chatSetup').classList.remove('hidden');
+}
+function copyRoomCode(){
+  const id = getRoomId();
+  if(navigator.clipboard){ navigator.clipboard.writeText(id); }
+  alert('Room code copied! Send it to your partner so they can join: ' + id);
+}
+async function fetchChat(){
+  const id = getRoomId();
+  if(!id) return;
+  try{
+    const res = await fetch(`${CHAT_API}/${id}`);
+    if(!res.ok) throw new Error('room not found');
+    const data = await res.json();
+    renderChat(data.messages || []);
+    document.getElementById('chatStatus').textContent = 'Connected — checking for new messages every few seconds.';
+  }catch(e){
+    document.getElementById('chatStatus').textContent = 'Could not reach the chat room right now — will keep retrying.';
+  }
+}
+function renderChat(messages){
+  const el = document.getElementById('chatMessages');
+  const myName = (document.getElementById('chatName').value || '').trim().toLowerCase();
+  el.innerHTML = messages.map(m => `
+    <div class="chat-bubble ${m.name && m.name.toLowerCase()===myName ? 'mine':'theirs'}">
+      <div class="chat-sender">${escapeHtml(m.name||'Anon')}</div>
+      <div>${escapeHtml(m.text)}</div>
+    </div>
+  `).join('');
+  el.scrollTop = el.scrollHeight;
+}
+async function sendChatMessage(){
+  const id = getRoomId();
+  if(!id) return;
+  const name = document.getElementById('chatName').value.trim() || 'Anon';
+  localStorage.setItem(CHAT_KEY_NAME, name);
+  const text = document.getElementById('chatInput').value.trim();
+  if(!text) return;
+  document.getElementById('chatInput').value = '';
+  try{
+    const res = await fetch(`${CHAT_API}/${id}`);
+    const data = await res.json();
+    const messages = data.messages || [];
+    messages.push({name, text, ts: Date.now()});
+    await fetch(`${CHAT_API}/${id}`, {
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ messages, doodle: data.doodle || [], thisOrThat: data.thisOrThat || {} })
+    });
+    fetchChat();
+  }catch(e){
+    alert('Message could not be sent — check your connection and try again.');
+  }
+}
+
+// ---- Love Meter ----
+function calcMeter(){
+  const a = document.getElementById('nameA').value.trim().toLowerCase();
+  const b = document.getElementById('nameB').value.trim().toLowerCase();
+  if(!a || !b){ document.getElementById('meterResult').textContent = 'Type both names first! 🌸'; return; }
+  let hash = 0;
+  const combined = a + b;
+  for(let i=0;i<combined.length;i++){ hash = (hash * 31 + combined.charCodeAt(i)) % 1000; }
+  const pct = 50 + (hash % 50);
+  document.getElementById('meterFill').style.width = pct + '%';
+  document.getElementById('meterResult').textContent = `${a} 💕 ${b} = ${pct}%!`;
+}
+</script>
+</body>
+</html>
